@@ -15,7 +15,7 @@ type sensor struct {
         Humidity    float64 `json:"humidity"`
 }
 
-type sesnor_item struct{
+type sensor_item struct{
         Light       float64 `json:"light"`
         Temperature float64 `json:"temperature"`
         Humidity    float64 `json:"humidity"`
@@ -80,7 +80,7 @@ func get_data(w http.ResponseWriter, r *http.Request){
                         }
 
                         encoder := json.NewEncoder(w)
-                        err := encoder.Encode(&t)
+                        err = encoder.Encode(&t)
                         if err != nil {
                                 panic(err)
                         }
