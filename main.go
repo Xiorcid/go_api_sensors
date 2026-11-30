@@ -21,6 +21,10 @@ type sensor_data struct{
         Data sensor `json:"sensor"`
 }
 
+type response_sensor struct{
+        Sensors []sensor_data `json:"sensors"`
+}
+
 
 var db *sql.DB
 func test(rw http.ResponseWriter, req *http.Request) {
@@ -67,6 +71,7 @@ func get_data(w http.ResponseWriter, r *http.Request){
 
          var t sensor
         var j sensor_data
+        var i []sensor_data
         encoder := json.NewEncoder(w)
                  defer rows.Close()
                     for rows.Next() {
@@ -86,12 +91,12 @@ func get_data(w http.ResponseWriter, r *http.Request){
                     t.Light = light
                         j.Data = t
 
-                        
-                        err = encoder.Encode(&j)
+                            i = append(i, j)
+                    }
+                                err = encoder.Encode(&i)
                         if err != nil {
                                 panic(err)
                         }
-                    }
 
                     if err := rows.Err(); err != nil {
                         http.Error(w, err.Error(), http.StatusInternalServerError)
