@@ -66,7 +66,7 @@ func get_data(w http.ResponseWriter, r *http.Request){
                         return
                     }
                  defer rows.Close()
-                fmt.Fprint("{")
+                fmt.Fprint(w, "{")
                     for rows.Next() {
                         var timestamp string
                         var temp, hum, light float64
@@ -88,9 +88,9 @@ func get_data(w http.ResponseWriter, r *http.Request){
                         if err != nil {
                                 panic(err)
                         }
-                            fmt.Fprint(",")
+                            fmt.Fprint(w, ",")
                     }
-                fmt.Fprint("}")
+                fmt.Fprint(w, "}")
                     if err := rows.Err(); err != nil {
                         http.Error(w, err.Error(), http.StatusInternalServerError)
                     }
