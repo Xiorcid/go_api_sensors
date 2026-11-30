@@ -65,6 +65,6 @@ var err error
 
         fmt.Println("Starting server on port 5000...")
         http.HandleFunc("/sensor/data", test)
-        http.Handle("/sensor/get", get_data)
+        http.HandleFunc("/sensor/get", get_data)
         fmt.Print(http.ListenAndServe(":5000", nil))
 }
