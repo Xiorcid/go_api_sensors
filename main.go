@@ -15,11 +15,10 @@ type sensor struct {
         Humidity    float64 `json:"humidity"`
 }
 
-type sensor_item struct{
-        Light       float64 `json:"light"`
-        Temperature float64 `json:"temperature"`
-        Humidity    float64 `json:"humidity"`
+
+type sensor_data struct{
         Timestamp   string  `json:"tst"` 
+        Data sesnor `json:"sensor"`
 }
 
 
@@ -65,32 +64,35 @@ func get_data(w http.ResponseWriter, r *http.Request){
                         http.Error(w, err.Error(), http.StatusInternalServerError)
                         return
                     }
+
+         var t sensor
+        var j sensor_data
+        encoder := json.NewEncoder(w)
                  defer rows.Close()
-                fmt.Fprint(w, "{")
                     for rows.Next() {
                         var timestamp string
                         var temp, hum, light float64
 
-                        var t sensor_item
+                       
                 
                         err := rows.Scan(&timestamp, &temp, &hum, &light)
                         if err != nil {
                             http.Error(w, err.Error(), http.StatusInternalServerError)
                             return
                         }
-                    t.Timestamp = timestamp
+                    j.Timestamp = timestamp
                     t.Temperature = temp
                     t.Humidity = hum
                     t.Light = light
+                        j.Data = t
 
-                        encoder := json.NewEncoder(w)
-                        err = encoder.Encode(&t)
+                        
+                        err = encoder.Encode(&d)
                         if err != nil {
                                 panic(err)
                         }
-                            fmt.Fprint(w, ",")
                     }
-                fmt.Fprint(w, "}")
+
                     if err := rows.Err(); err != nil {
                         http.Error(w, err.Error(), http.StatusInternalServerError)
                     }
