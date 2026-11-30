@@ -78,10 +78,10 @@ func get_data(w http.ResponseWriter, r *http.Request){
                             http.Error(w, err.Error(), http.StatusInternalServerError)
                             return
                         }
-                    t.tst = Timestamp
-                    t.temp = Temperature
-                    t.hum = Humidity
-                    t.light = Light
+                    t.Timestamp = timestamp
+                    t.Temperature = temp
+                    t.Humidity = hum
+                    t.Light = light
 
                         encoder := json.NewEncoder(w)
                         err = encoder.Encode(&t)
