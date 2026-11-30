@@ -15,6 +15,14 @@ type sensor struct {
         Humidity    float64 `json:"humidity"`
 }
 
+type sesnor_item struct{
+        Light       float64 `json:"light"`
+        Temperature float64 `json:"temperature"`
+        Humidity    float64 `json:"humidity"`
+        Timestamp   string  `json:"tst"` 
+}
+
+
 var db *sql.DB
 func test(rw http.ResponseWriter, req *http.Request) {
         decoder := json.NewDecoder(req.Body)
@@ -50,7 +58,7 @@ func get_data(w http.ResponseWriter, r *http.Request){
                 fmt.Println(end)
         
                     rows, err := db.Query(
-                        "SELECT timestamp, temp FROM sensor WHERE timestamp BETWEEN ? AND ?",
+                        "SELECT timestamp, temp, hum, light FROM sensor WHERE timestamp BETWEEN ? AND ?",
                         start, end,
                     )
                     if err != nil {
@@ -61,15 +69,21 @@ func get_data(w http.ResponseWriter, r *http.Request){
                 
                     for rows.Next() {
                         var timestamp string
-                        var temp float64
+                        var temp, hum, light float64
+
+                        var t sensor_item
                 
-                        err := rows.Scan(&timestamp, &temp)
+                        err := rows.Scan(&timestamp, &temp, &hum, &light)
                         if err != nil {
                             http.Error(w, err.Error(), http.StatusInternalServerError)
                             return
                         }
-                
-                        fmt.Fprintf(w, "%s %f\n", timestamp, temp)
+
+                        encoder := json.NewEncoder(w)
+                        err := encoder.Encode(&t)
+                        if err != nil {
+                                panic(err)
+                        }
                     }
                 
                     if err := rows.Err(); err != nil {
