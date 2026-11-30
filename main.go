@@ -30,6 +30,26 @@ func test(rw http.ResponseWriter, req *http.Request) {
         fmt.Println(t.Light, t.Temperature, t.Humidity)
 }
 
+func get_data(w http.ResponseWriter, r *http.Request){
+                var start, end string
+                found := r.URL.Query().Get("start")
+                if found != "" {
+        		start = found
+        	} else {
+        		start = "" // TODO: FIRST VALUE
+        	}
+
+                found = r.URL.Query().Get("end")
+                if found != "" {
+        		end = found
+        	} else {
+        		end = "" // TODO: NOW
+        	}
+
+                fmt.Println(start)
+                fmt.Println(end)
+        }
+
 func main() {
 var err error
         db, err = sql.Open("mysql", "root:root@tcp(10.152.33.110:3308)/mydb")
@@ -45,5 +65,6 @@ var err error
 
         fmt.Println("Starting server on port 5000...")
         http.HandleFunc("/sensor/data", test)
+        http.Handle("/sensor/get", get_data)
         fmt.Print(http.ListenAndServe(":5000", nil))
 }
