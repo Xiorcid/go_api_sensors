@@ -18,7 +18,7 @@ type sensor struct {
 
 type sensor_data struct{
         Timestamp   string  `json:"tst"` 
-        Data sesnor `json:"sensor"`
+        Data sensor `json:"sensor"`
 }
 
 
@@ -87,7 +87,7 @@ func get_data(w http.ResponseWriter, r *http.Request){
                         j.Data = t
 
                         
-                        err = encoder.Encode(&d)
+                        err = encoder.Encode(&j)
                         if err != nil {
                                 panic(err)
                         }
