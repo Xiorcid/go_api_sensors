@@ -49,7 +49,7 @@ func get_data(w http.ResponseWriter, r *http.Request){
                 fmt.Println(start)
                 fmt.Println(end)
 
-                res, err = db.Query("Select * from sensor where timestamp between '?' and '?';", start, end)
+                res, err := db.Query("Select * from sensor where timestamp between '?' and '?';", start, end)
                 if err != nil{
                         fmt.Println(err)
                 }
