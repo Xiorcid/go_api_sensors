@@ -15,6 +15,11 @@ type sensor struct {
         Humidity    float64 `json:"humidity"`
 }
 
+type data_req struct{
+        Start string `json:"start"`
+        End string `json:end"`
+}
+
 
 type sensor_data struct{
         Timestamp   string  `json:"tst"` 
@@ -42,7 +47,9 @@ func test(rw http.ResponseWriter, req *http.Request) {
 }
 
 func get_data(w http.ResponseWriter, r *http.Request){
-                var start, end string
+         var start, end string
+        if r.Method == http.MethodGet {
+               
                 found := r.URL.Query().Get("start")
                 if found != "" {
         		start = found
@@ -59,8 +66,20 @@ func get_data(w http.ResponseWriter, r *http.Request){
 
                 fmt.Println(start)
                 fmt.Println(end)
-        
-                    rows, err := db.Query(
+
+        }else{
+                 decoder := json.NewDecoder(req.Body)
+                var dec data_req
+                err := decoder.Decode(&dec)
+                if err != nil {
+                        panic(err)
+                }
+                start = dec.Start
+                end = dec.End
+                fmt.Println(start)
+                fmt.Println(end)
+        }
+                            rows, err := db.Query(
                         "SELECT timestamp, temp, hum, light FROM sensor WHERE timestamp BETWEEN ? AND ?",
                         start, end,
                     )
