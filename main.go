@@ -68,7 +68,7 @@ func get_data(w http.ResponseWriter, r *http.Request){
                 fmt.Println(end)
 
         }else{
-                 decoder := json.NewDecoder(req.Body)
+                 decoder := json.NewDecoder(r.Body)
                 var dec data_req
                 err := decoder.Decode(&dec)
                 if err != nil {
